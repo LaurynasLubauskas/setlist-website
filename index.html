@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlist: the strength tracker that tells you what to lift next</title>
+<meta name="description" content="Setlist is a strength tracker for iPhone. Log a set in two taps, and every exercise tells you the weight and reps for next time.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0507" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.setlist.services/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/dm-serif-display-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Setlist: know what to lift next">
+<meta property="og:description" content="A strength tracker for iPhone. Log a set in two taps, and every exercise tells you the weight and reps for next time.">
+<meta property="og:url" content="https://www.setlist.services/">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">Setlist</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#updates">What’s new</a>
+      <a href="/support/">Support</a>
+      <a class="button" href="#notify">Get notified</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div data-enter>
+        <h1 class="display" id="hero-title" style="--i:0">Know what to <em>lift next</em></h1>
+        <p class="lede" style="--i:1">Setlist is a strength tracker for iPhone. Log a set in two taps, and every exercise tells you the weight and reps for next time.</p>
+        <form class="signup" data-signup style="--i:2" novalidate>
+          <label class="visually-hidden" for="email-hero">Email address</label>
+          <input id="email-hero" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <input class="visually-hidden" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button accent" type="submit">Get notified</button>
+        </form>
+        <p class="signup-note" style="--i:3" role="status" aria-live="polite">One email when Setlist is on the App Store. Nothing else.</p>
+        <ul class="facts" style="--i:4">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>iPhone, iOS 26</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free to log</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M8.5 8.5A6 6 0 0 0 7 12.5M5 5.6A10 10 0 0 0 2.5 9M16.6 11a6 6 0 0 1 .4 1.5M12 19.5h.01"/></svg>Works offline</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone" style="--pw: 320px">
+          <div class="screen">
+            <div class="status"><span>9:41</span><i></i></div>
+            <div class="app">
+              <h4>Good evening, Alex.</h4>
+              <div class="app-hero">
+                <div><small>Up next</small><b>Push A</b><small>4 exercises · ~36 min</small></div>
+                <span class="play"></span>
+              </div>
+              <div class="app-card">
+                <div style="display:flex;justify-content:space-between"><b style="font-family:var(--rounded)">This week</b><span class="label" style="text-transform:none;letter-spacing:0">3 of 4</span></div>
+                <div class="week"><span class="on">M</span><span>T</span><span class="on">W</span><span>T</span><span class="on">F</span><span class="today">S</span><span>S</span></div>
+              </div>
+              <div class="tiles">
+                <div class="app-card">
+                  <span class="label">Next medal</span>
+                  <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="#2c2c2e"/><circle cx="18" cy="18" r="15" stroke="#b8425b" stroke-linecap="round" stroke-dasharray="94" stroke-dashoffset="36" transform="rotate(-90 18 18)"/></svg>
+                  <b>10 workouts</b>
+                </div>
+                <div class="app-card">
+                  <span class="label">Last workout</span>
+                  <div class="date-badge"><small>FRI</small>21</div>
+                  <b>Legs A</b>
+                </div>
+              </div>
+              <div class="routines">
+                <span class="label">Routines</span>
+                <div class="routine"><div><b>Push A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
+                <div class="routine"><div><b>Pull A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
+                <div class="routine"><div><b>Legs A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="h2" id="features-title">Built for the <em>next set</em></h2>
+        <p class="lede">From the first warm-up to the last rep, Setlist keeps the numbers so you can keep lifting.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card wide span-6" data-reveal data-logger>
+          <div>
+            <h3 class="h3">Log a set in two taps</h3>
+            <p>Every row starts with what you lifted last time. Tap the circle, and the rest timer starts on its own.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="phone peek" style="--pw: 300px">
+              <div class="screen">
+                <div class="status"><span>9:41</span><i></i></div>
+                <div class="app">
+                  <div class="logger-top"><span class="pill-btn">⌄</span><div style="text-align:center"><b>Push A</b><br><span data-clock>12:04</span></div><span class="pill-btn">Finish</span></div>
+                  <div class="progress"><i data-progress></i></div>
+                  <div class="ex-head">
+                    <span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#e094a2" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>
+                    <div><b>Bench Press</b><small>Chest · Barbell</small></div>
+                  </div>
+                  <div class="suggest"><span class="dot"></span><div><b>Today’s suggestion</b><strong>Try 62.5 kg × 8</strong></div></div>
+                  <div class="sets">
+                    <div class="set"><span>1</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
+                    <div class="set"><span>2</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
+                    <div class="set"><span>3</span><span class="field">62.5</span><span class="field">7</span><span class="check"></span></div>
+                  </div>
+                  <div class="rest" data-rest><span>Rest</span><b data-rest-time>2:00</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-3 tall" data-reveal style="--i:0">
+          <h3 class="h3">A suggestion for every lift</h3>
+          <p>Hit the top of your range and Setlist adds weight. Fall short and it holds or eases off. Always with the reason.</p>
+          <div class="visual" aria-hidden="true">
+            <div class="chip-stack" data-chips>
+              <div class="chip"><span class="ico">↗</span><div><small>Bench Press · you hit 12, 12, 11</small><b>Try 62.5 kg × 8</b></div></div>
+              <div class="chip"><span class="ico">=</span><div><small>Back Squat · in your range</small><b>Same weight, aim for 9</b></div></div>
+              <div class="chip faded"><span class="ico">↘</span><div><small>Romanian Deadlift · short twice</small><b>Go lighter: 75 kg</b></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-3 tall" data-reveal style="--i:1">
+          <h3 class="h3">Every workout becomes a setlist</h3>
+          <p>Each session ends on a card: the running order, your total and the records you set. Share it to your story.</p>
+          <div class="visual" aria-hidden="true">
+            <div class="setlist">
+              <div class="top"><span>Push A</span><span>Fri 21 Nov</span></div>
+              <div class="big">4,860 kg</div>
+              <div class="vs">+240 kg on last time</div>
+              <ol>
+                <li><span>Bench Press <span class="pr">★</span></span><span>3 × 8 · 62.5</span></li>
+                <li><span>Overhead Press</span><span>3 × 8 · 40</span></li>
+                <li><span>Incline Dumbbell Press</span><span>3 × 10 · 24</span></li>
+                <li><span>Tricep Pushdown</span><span>3 × 12 · 30</span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-3" data-reveal style="--i:0">
+          <h3 class="h3">Medals for showing up</h3>
+          <p>For workouts, streaks, records and big days. Free, with a ring that shows how close the next one is.</p>
+          <div class="visual" aria-hidden="true">
+            <div class="medals">
+              <div class="medal gold">10</div>
+              <div class="medal blue">5K</div>
+              <div class="medal open" style="--off: 110"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="fill" cx="50" cy="50" r="46"/></svg>62%</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-3" data-reveal style="--i:1">
+          <h3 class="h3">Watch your strength grow</h3>
+          <p>Your estimated max and volume for every lift, over 30 days for free or all time with Pro.</p>
+          <div class="visual" aria-hidden="true">
+            <div class="chart">
+              <div class="top"><div><small>Bench Press · your max now</small><br><b>81 kg</b></div><span class="up">+6 kg</span></div>
+              <svg viewBox="0 0 360 120">
+                <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8425b" stop-opacity=".28"/><stop offset="1" stop-color="#b8425b" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" d="M4 100 L52 92 L100 94 L148 78 L196 72 L244 60 L292 48 L340 30 L340 118 L4 118 Z"/>
+                <path class="line" d="M4 100 L52 92 L100 94 L148 78 L196 72 L244 60 L292 48 L340 30"/>
+                <circle class="dot" cx="340" cy="30" r="5"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built into iPhone -->
+  <section aria-labelledby="ios-title">
+    <div class="wrap ios">
+      <div data-reveal>
+        <h2 class="h2" id="ios-title">At home on <em>your iPhone</em></h2>
+        <p class="lede">Your workout follows you to the Lock Screen, and the rest timer counts down without opening the app.</p>
+        <ul class="chips">
+          <li><span class="ic" style="background:#641628"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h4"/></svg></span>Live Activity</li>
+          <li><span class="ic" style="background:#2f5f99"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg></span>Home Screen widget</li>
+          <li><span class="ic" style="background:#d4405b"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Saves to Apple Health</li>
+          <li><span class="ic" style="background:#3b3438"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></span>Works offline</li>
+          <li><span class="ic" style="background:#2f8a4e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span>Backed up when signed in</li>
+          <li><span class="ic" style="background:#140a0d"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>Dark and light</li>
+        </ul>
+      </div>
+      <div class="visual" style="display:flex;justify-content:center" data-reveal aria-hidden="true">
+        <div class="phone lock">
+          <div class="screen">
+            <div class="status"><span></span><i></i></div>
+            <div class="lock-time"><small>Saturday 22 November</small><b>9:41</b></div>
+            <div class="live" data-live>
+              <div><small>Push A · 12 min</small><b>Bench Press</b><small>Set 2 of 3</small></div>
+              <div class="timer"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="16"/><circle class="f" cx="18" cy="18" r="16" pathLength="100"/></svg><span data-live-time>1:30</span></div>
+              <div class="acts"><span>Skip rest</span><span>Complete set</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's new -->
+  <section id="updates" aria-labelledby="updates-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="h2" id="updates-title">What’s <em>new</em></h2>
+        <p class="lede">Setlist is in testing. New builds land every few days, and this is where they show up.</p>
+      </div>
+      <div class="updates" data-updates tabindex="0" aria-label="Updates, newest first">
+        <article class="update" data-reveal style="--i:0"><div class="meta"><span class="tag">Update</span><span>25 Nov 2026</span></div><h3>A calmer Home</h3><p>Your next workout up front, a top bar that fades in as you scroll, and redesigned medals.</p></article>
+        <article class="update" data-reveal style="--i:1"><div class="meta"><span class="tag">Update</span><span>24 Nov 2026</span></div><h3>Medals and backup</h3><p>Earn medals for workouts, streaks and records. Sign in, and every workout is backed up.</p></article>
+        <article class="update" data-reveal style="--i:2"><div class="meta"><span class="tag">Update</span><span>23 Nov 2026</span></div><h3>A coach that knows your numbers</h3><p>Ask about your own training, see which plates to load, and save workouts to Apple Health.</p></article>
+        <article class="update" data-reveal style="--i:3"><div class="meta"><span class="tag">Update</span><span>22 Nov 2026</span></div><h3>Say hello</h3><p>Setlist asks for your name when you start, and greets you by it.</p></article>
+        <article class="update" data-reveal style="--i:4"><div class="meta"><span class="tag">First build</span><span>16 Nov 2026</span></div><h3>Start, log, finish</h3><p>The core workout loop, with your workout on the Lock Screen as a Live Activity.</p></article>
+      </div>
+      <div class="updates-nav">
+        <button class="round" type="button" data-scroll="-1" aria-label="Show newer updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round" type="button" data-scroll="1" aria-label="Show older updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="h2" id="plans-title">Free to log. <em>Pro</em> to go further.</h2>
+        <p class="lede">Logging is free for good. Pro adds everything that reads your numbers for you. Prices come with the launch.</p>
+      </div>
+      <div class="plans">
+        <div class="plan" data-reveal style="--i:0">
+          <h3 class="h3">Free</h3>
+          <p>Everything you need to train.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Logging, rest timer and plate calculator</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to three routines</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>History, records and medals</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Charts for the last 30 days</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Apple Health, widget and Live Activity</li>
+          </ul>
+        </div>
+        <div class="plan pro" data-reveal style="--i:1">
+          <h3 class="h3">Pro</h3>
+          <p>For when you want a plan, not just a log.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A suggestion for every exercise</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited routines</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Charts for all time</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The full setlist card, ready to share</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>An AI coach that reads your training</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Export to a spreadsheet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="final" id="notify" aria-labelledby="notify-title">
+    <div class="wrap">
+      <div class="inner" data-reveal>
+        <h2 class="h2" id="notify-title">Be first to <em>lift</em> with it</h2>
+        <p class="lede">Leave your email, and we’ll write once: the day Setlist is on the App Store.</p>
+        <form class="signup" data-signup novalidate>
+          <label class="visually-hidden" for="email-final">Email address</label>
+          <input id="email-final" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <input class="visually-hidden" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button accent" type="submit">Get notified</button>
+        </form>
+        <p class="signup-note" role="status" aria-live="polite">By joining you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Setlist</span>
+    <nav aria-label="Footer">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:support@setlist.services">support@setlist.services</a>
+    </nav>
+  </div>
+</footer>
+
+<script>window.SETLIST = { supabaseUrl: "https://jasfanjexyegwwdxpgko.supabase.co", supabaseKey: "sb_publishable_0jteNIbOoGiLBeePjdce3w_wPmGg4C5" };</script>
+<script src="/site.js" defer></script>
+</body>
+</html>
