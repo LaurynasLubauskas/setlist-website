@@ -59,16 +59,67 @@
     void tick;
   }
 
-  // Suggestion cards: the three take turns at the front.
-  const chips = document.querySelector("[data-chips]");
-  if (chips) {
-    let i = 2, id;
-    const items = [...chips.children];
-    whileVisible(chips, (still) => {
-      if (still) return;
-      clearInterval(id);
-      id = setInterval(() => { i = (i + 1) % items.length; items.forEach((c, n) => c.classList.toggle("faded", n === i)); }, 2800);
-    }, () => clearInterval(id));
+  // How it works: the step in the middle of the screen lights up, and the phone shows its screen.
+  const how = document.querySelector("[data-how]");
+  if (how) {
+    const steps = [...how.querySelectorAll("[data-how-step]")];
+    const screens = [...how.querySelectorAll("[data-how-screen]")];
+    const pick = (n) => {
+      steps.forEach((s) => s.classList.toggle("active", s.dataset.howStep === n));
+      screens.forEach((s) => s.classList.toggle("active", s.dataset.howScreen === n));
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) pick(e.target.dataset.howStep);
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      steps.forEach((s) => io.observe(s));
+    }
+    steps.forEach((s) => s.addEventListener("click", () => pick(s.dataset.howStep)));
+  }
+
+  // Try a suggestion: the same rules as the app's TrainingEngine, for a target of 8 to 12 reps.
+  const demo = document.querySelector("[data-demo='lift']");
+  if (demo) {
+    const LIFTS = {
+      bench: { name: "Bench Press", meta: "Chest · Barbell", weight: 60, step: 2.5 },
+      squat: { name: "Back Squat", meta: "Legs · Barbell", weight: 100, step: 5 },
+      ohp: { name: "Overhead Press", meta: "Shoulders · Barbell", weight: 40, step: 2.5 },
+    };
+    const LOW = 8, HIGH = 12;
+    const kg = (n) => String(Math.round(n * 100) / 100);
+    const roundTo = (n) => Math.round(n / 2.5) * 2.5;
+    const rules = {
+      top: (l) => ({ last: [12, 12, 12], weight: l.weight + l.step, reps: LOW, icon: "↗", reason: `Every set hit ${HIGH}. Add ${kg(l.step)} kg.` }),
+      range: (l) => { const last = [10, 10, 9]; const reps = Math.min(Math.max(...last) + 1, HIGH); return { last, weight: l.weight, reps, icon: "→", reason: `Same weight. Aim for ${reps} reps.` }; },
+      short: (l) => ({ last: [8, 7, 6], weight: l.weight, reps: LOW, icon: "→", reason: `Same weight. Get ${LOW} reps.` }),
+      twice: (l) => ({ last: [7, 6, 6], weight: Math.min(roundTo(l.weight * 0.95), l.weight - l.step), reps: LOW, icon: "↘", reason: "Missed reps twice. Go lighter." }),
+    };
+    const get = (sel) => document.querySelector(sel);
+    const state = { lift: "bench", last: "top" };
+    const draw = () => {
+      const l = LIFTS[state.lift], r = rules[state.last](l);
+      get("[data-demo-name]").textContent = l.name;
+      get("[data-demo-meta]").textContent = l.meta;
+      get("[data-demo-icon]").textContent = r.icon;
+      get("[data-demo-title]").textContent = `Try ${kg(r.weight)} kg × ${r.reps}`;
+      get("[data-demo-reason]").textContent = r.reason;
+      get("[data-demo-last]").textContent = `${kg(l.weight)} kg × ${r.last.join(", ")}`;
+      get("[data-demo-answer]").textContent = `${kg(r.weight)} kg × ${r.reps}. ${r.reason}`;
+      get("[data-demo-sets]").querySelectorAll(".set").forEach((row) => {
+        const f = row.querySelectorAll(".field");
+        f[0].textContent = kg(r.weight);
+        f[1].textContent = r.reps;
+      });
+    };
+    document.querySelectorAll("[data-demo]").forEach((group) => {
+      const buttons = [...group.querySelectorAll("button")];
+      buttons.forEach((b) => b.addEventListener("click", () => {
+        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        state[group.dataset.demo] = b.dataset.value;
+        draw();
+      }));
+    });
+    draw();
   }
 
   // Lock Screen demo: the rest timer counts down and starts over.

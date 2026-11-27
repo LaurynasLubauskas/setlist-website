@@ -6,10 +6,12 @@
 <title>Page not found · Setlist</title>
 <meta name="description" content="This page doesn’t exist.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0507" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0608" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://www.setlist.services/404">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +22,7 @@
       <a href="/#features">Features</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
-      <a class="button" href="/#notify">Get notified</a>
+      <a class="button" href="/#notify">Get Notified</a>
     </nav>
   </div>
 </header>
@@ -43,6 +45,6 @@
     </nav>
   </div>
 </footer>
-<script>addEventListener("scroll",()=>document.querySelector(".site-head").classList.toggle("scrolled",scrollY>8),{passive:true})</script>
+<script src="/site.js" defer></script>
 </body>
 </html>
