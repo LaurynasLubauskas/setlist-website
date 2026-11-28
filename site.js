@@ -59,31 +59,73 @@
     void tick;
   }
 
-  // Smooth scrolling: mouse-wheel steps glide instead of jumping. Trackpads, touch, keyboard and
-  // reduced motion keep the system's own scrolling.
-  if (!reduce && matchMedia("(pointer: fine)").matches) {
+  // Smooth scrolling. Wheel and trackpad input moves a target, and the page eases toward it every frame
+  // with frame-rate independent damping, so it glides the same at 60 Hz and 120 Hz. Links within the
+  // page glide there too. Touch screens, the keyboard and reduced motion keep the system's scrolling.
+  const glide = (() => {
+    if (reduce || !matchMedia("(pointer: fine)").matches) return null;
     const root = document.documentElement;
-    let target = scrollY, current = scrollY, raf = 0;
+    const DAMPING = 7.5;                 // higher settles faster; about 0.12 of the gap each frame at 60 Hz
+    let target = scrollY, current = scrollY, raf = 0, last = 0, tween = null, wrote = scrollY;
     const max = () => root.scrollHeight - innerHeight;
-    const step = () => {
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.5) current = target;
-      scrollTo({ top: current, behavior: "instant" });
-      raf = current === target ? 0 : requestAnimationFrame(step);
+    const clamp = (v) => Math.max(0, Math.min(max(), v));
+    const write = (y) => { wrote = Math.round(y); scrollTo({ top: y, behavior: "instant" }); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; tween = null; target = current = scrollY; };
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000) || 1 / 60;
+      last = now;
+      if (tween) {
+        const t = Math.min(1, (now - tween.start) / tween.duration);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease in and out
+        current = tween.from + (tween.to - tween.from) * e;
+        if (t === 1) { tween = null; target = current; }
+      } else {
+        current += (target - current) * (1 - Math.exp(-DAMPING * dt));
+        if (Math.abs(target - current) < 0.3) current = target;
+      }
+      write(current);
+      raf = tween || current !== target ? requestAnimationFrame(frame) : 0;
+      if (!raf) last = 0;
     };
+    const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+
     addEventListener("wheel", (e) => {
       if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      // Trackpads send many small, fractional steps and already glide: leave them alone.
-      if (e.deltaMode === 0 && Math.abs(e.deltaY) < 50 && !Number.isInteger(e.deltaY)) return;
       if (e.target.closest?.("[data-updates], textarea, select")) return;
       e.preventDefault();
       const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
       if (!raf) target = current = scrollY;
-      target = Math.max(0, Math.min(max(), target + dy));
-      if (!raf) raf = requestAnimationFrame(step);
+      if (tween) { tween = null; target = current; }
+      target = clamp(target + dy);
+      run();
     }, { passive: false });
-    addEventListener("scroll", () => { if (!raf) target = current = scrollY; }, { passive: true });
-  }
+
+    // The scrollbar, the keyboard or a find-in-page jump take over at once.
+    addEventListener("scroll", () => { if (!raf || Math.abs(scrollY - wrote) > 3) { if (raf) stop(); target = current = scrollY; } }, { passive: true });
+    ["mousedown", "keydown", "touchstart"].forEach((t) => addEventListener(t, () => raf && stop(), { passive: true }));
+
+    return (y) => {
+      if (!raf) current = scrollY;
+      const to = clamp(y), dist = Math.abs(to - current);
+      tween = { from: current, to, start: performance.now(), duration: Math.min(1400, 550 + dist * 0.18) };
+      target = to;
+      run();
+    };
+  })();
+
+  // Links to a part of this page glide there, then move focus for keyboard and screen reader users.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!glide || !a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    glide(el.getBoundingClientRect().top + scrollY - 80);
+    history.pushState(null, "", `#${id}`);
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  });
 
   // Stronger every week: as the section scrolls by, the line draws upward, the dot rides its tip and
   // the number counts from 90 to 108 kg. With reduced motion, the finished chart simply shows.
@@ -98,17 +140,16 @@
     const FROM = 90, TO = 108;
     line.style.strokeDasharray = `${len}`;
     let last = -1, ticking = false;
+    const N = 240;
+    const pts = Array.from({ length: N + 1 }, (_, i) => { const q = line.getPointAtLength((len * i) / N); return [q.x.toFixed(1), q.y.toFixed(1)]; });
     const draw = (p) => {
       if (p === last) return;
       last = p;
-      const at = line.getPointAtLength(len * p);
+      const n = Math.round(p * N), [x, y] = pts[n];
       line.style.strokeDashoffset = String(len * (1 - p));
-      dot.setAttribute("cx", at.x.toFixed(1));
-      dot.setAttribute("cy", at.y.toFixed(1));
-      // The shaded area follows the drawn part of the line.
-      const pts = [];
-      for (let i = 0; i <= 40; i++) { const q = line.getPointAtLength(len * p * (i / 40)); pts.push(`${q.x.toFixed(1)} ${q.y.toFixed(1)}`); }
-      area.setAttribute("d", `M${pts.join(" L")} L${at.x.toFixed(1)} 180 L10 180 Z`);
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      area.setAttribute("d", n ? `M${pts.slice(0, n + 1).map((q) => q.join(" ")).join(" L")} L${x} 180 L10 180 Z` : "");
       const kg = Math.round(FROM + (TO - FROM) * p);
       value.textContent = kg;
       up.textContent = `▲ ${kg - FROM} kg`;

@@ -63,7 +63,7 @@
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
@@ -453,3 +453,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .climb { height: auto; padding: clamp(72px, 9vw, 120px) 0; }
   .climb-pin { position: static; height: auto; }
 }
+/* Links within the page glide where the script doesn't (touch screens, no script). The script's own
+   scrolling asks for instant jumps, so the two never fight. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
