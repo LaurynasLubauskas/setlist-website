@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email preferences · Setlist</title>
+<meta name="description" content="Unsubscribe from Setlist’s emails, or keep getting news.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0608" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.setlist.services/email/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="30" height="30">Setlist</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a class="button" href="../#notify">Get Notified</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc-page">
+<div class="wrap">
+<article class="doc" data-email-prefs data-endpoint="https://jasfanjexyegwwdxpgko.supabase.co/functions/v1/email-preferences">
+<h1 data-email-title>Email from Setlist</h1>
+<p class="lede" data-email-text>Choose whether you want news about Setlist by email.</p>
+<div class="email-actions" data-email-actions hidden>
+  <button class="button" type="button" data-email-action="subscribe">Keep Me Posted</button>
+  <button class="button secondary" type="button" data-email-action="unsubscribe">Unsubscribe</button>
+</div>
+<p class="signup-note" role="status" aria-live="polite" data-email-note></p>
+<p>In the app, you can also turn news on or off in Settings. Questions? Write to <a href="mailto:support@setlist.services">support@setlist.services</a>.</p>
+</article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Setlist</span>
+    <nav aria-label="Footer">
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="mailto:support@setlist.services">support@setlist.services</a>
+    </nav>
+  </div>
+</footer>
+<script src="../site.js" defer></script>
+</body>
+</html>

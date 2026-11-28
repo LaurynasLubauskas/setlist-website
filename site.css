@@ -456,3 +456,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 /* Links within the page glide where the script doesn't (touch screens, no script). The script's own
    scrolling asks for instant jumps, so the two never fight. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- Email preferences page ---------- */
+.email-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+.email-actions[hidden] { display: none; }
+.button.secondary { background: var(--soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }

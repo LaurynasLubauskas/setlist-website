@@ -254,6 +254,56 @@
     updates.scrollBy({ left: Number(b.dataset.scroll) * (card.offsetWidth + 20), behavior: reduce ? "auto" : "smooth" });
   }));
 
+  // Email preferences (www.setlist.services/email/): the links in a letter open this page, and nothing
+  // changes until a button is pressed, so mail scanners that open links can't unsubscribe anyone.
+  const prefs = document.querySelector("[data-email-prefs]");
+  if (prefs) {
+    const q = new URLSearchParams(location.search);
+    const token = q.get("t") || "";
+    const wantsNews = q.get("a") === "subscribe";
+    const title = prefs.querySelector("[data-email-title]");
+    const text = prefs.querySelector("[data-email-text]");
+    const actions = prefs.querySelector("[data-email-actions]");
+    const note = prefs.querySelector("[data-email-note]");
+    const endpoint = prefs.dataset.endpoint || "";
+    const buttons = [...actions.querySelectorAll("[data-email-action]")];
+    if (!token || endpoint.startsWith("@@")) {
+      text.textContent = "Open this page from the link in one of our emails.";
+    } else {
+      title.textContent = wantsNews ? "Keep getting news?" : "Unsubscribe?";
+      text.textContent = wantsNews
+        ? "We’ll write now and then about new features. Every email has a link to stop."
+        : "You won’t get any more emails from Setlist.";
+      if (!wantsNews) { actions.append(buttons[0]); buttons[0].classList.add("secondary"); buttons[1].classList.remove("secondary"); }
+      actions.hidden = false;
+      buttons.forEach((b) => b.addEventListener("click", async () => {
+        const subscribe = b.dataset.emailAction === "subscribe";
+        buttons.forEach((x) => (x.disabled = true));
+        note.textContent = "Saving…";
+        note.className = "signup-note";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ t: token, action: subscribe ? "subscribe" : "unsubscribe" }),
+          });
+          const answer = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(answer.error || "");
+          title.textContent = subscribe ? "You’re on the list." : "You’re unsubscribed.";
+          text.textContent = subscribe
+            ? "We’ll write now and then about new features. Every email has a link to stop."
+            : "You won’t get any more emails from Setlist. Changed your mind? Use Keep Me Posted.";
+          note.textContent = "";
+        } catch (e) {
+          note.textContent = (e && e.message) || "That didn’t work. Try again, or write to support@setlist.services.";
+          note.className = "signup-note error";
+        } finally {
+          buttons.forEach((x) => (x.disabled = false));
+        }
+      }));
+    }
+  }
+
   // Waitlist: saves the email in Setlist's database. Only adding is allowed; nobody can read the list from here.
   const cfg = window.SETLIST || {};
   const ready = cfg.supabaseUrl && !cfg.supabaseUrl.startsWith("@@");
