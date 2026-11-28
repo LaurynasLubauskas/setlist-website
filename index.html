@@ -52,69 +52,10 @@
           <p class="signup-note" style="--i:4" role="status" aria-live="polite">One email the day Setlist is on the App Store. Nothing else.</p>
         </div>
 
-        <div class="hero-phones" aria-hidden="true">
-          <!-- Left: logging a set -->
-          <div class="phone side left" style="--pw: 250px; --d: .15s">
-            <div class="screen">
-              <div class="status"><span>9:41</span><i></i></div>
-              <div class="app">
-                <div class="logger-top"><span class="pill-btn">⌄</span><div style="text-align:center"><b>Push A</b><br><span class="time">12:04</span></div><span class="pill-btn">Finish</span></div>
-                <div class="progress" style="--done: 17%"><i></i></div>
-                <div class="ex-head"><span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#e094a2" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span><div><b>Bench Press</b><small>Chest · Barbell</small></div></div>
-                <div class="suggest"><span class="dot">↗</span><div><b>Today’s suggestion</b><strong>Try 62.5 kg × 8</strong></div></div>
-                <div class="sets">
-                  <div class="set done"><span>1</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
-                  <div class="set done"><span>2</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
-                  <div class="set"><span>3</span><span class="field">62.5</span><span class="field">7</span><span class="check"></span></div>
-                </div>
-                <div class="rest show"><span>Rest</span><b>1:42</b></div>
-              </div>
-            </div>
-          </div>
-          <!-- Centre: Home -->
-          <div class="phone center" style="--pw: 300px">
-            <div class="screen">
-              <div class="status"><span>9:41</span><i></i></div>
-              <div class="app">
-                <h4>Good evening, Alex.</h4>
-                <div class="app-hero"><div><small>Up next</small><b>Push A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
-                <div class="app-card">
-                  <div style="display:flex;justify-content:space-between"><b style="font-family:var(--rounded)">This week</b><span class="label" style="text-transform:none;letter-spacing:0">3 of 4</span></div>
-                  <div class="week"><span class="on">M</span><span>T</span><span class="on">W</span><span>T</span><span class="on">F</span><span class="today">S</span><span>S</span></div>
-                </div>
-                <div class="tiles">
-                  <div class="app-card"><span class="label">Next medal</span><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="#2c2c2e"/><circle cx="18" cy="18" r="15" stroke="#b8425b" stroke-linecap="round" stroke-dasharray="94" stroke-dashoffset="36" transform="rotate(-90 18 18)"/></svg><b>10 workouts</b></div>
-                  <div class="app-card"><span class="label">Last workout</span><div class="date-badge"><small>FRI</small>21</div><b>Legs A</b></div>
-                </div>
-                <div class="routines">
-                  <span class="label">Routines</span>
-                  <div class="routine"><div><b>Push A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
-                  <div class="routine"><div><b>Pull A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Right: the setlist at the end -->
-          <div class="phone side right" style="--pw: 250px; --d: .25s">
-            <div class="screen">
-              <div class="status"><span>9:41</span><i></i></div>
-              <div class="app">
-                <div class="logger-top"><span class="pill-btn">Done</span><b>Push A</b><span class="pill-btn">Share</span></div>
-                <div class="mini-setlist">
-                  <div class="top"><span>Push A</span><span>Fri 21 Nov</span></div>
-                  <div class="big">4,860 kg</div>
-                  <div class="vs">+240 kg on last time</div>
-                  <ol>
-                    <li><span>Bench Press <span class="pr">★</span></span><span>62.5</span></li>
-                    <li><span>Overhead Press</span><span>40</span></li>
-                    <li><span>Incline DB Press</span><span>24</span></li>
-                    <li><span>Tricep Pushdown</span><span>30</span></li>
-                  </ol>
-                </div>
-                <div class="app-card" style="display:flex;gap:6%;align-items:center"><span class="medal-mini">10</span><div><span class="label">Medal earned</span><b style="display:block;font-family:var(--rounded)">10 Workouts</b></div></div>
-              </div>
-            </div>
-          </div>
+        <div class="hero-phones">
+          <div class="phone side left" style="--pw: 250px; --d: .15s"><div class="screen"><img class="shot" src="shots/logger.webp" alt="Logging Bench Press in Setlist, with today’s suggestion and the rest timer running" width="720" height="1565" decoding="async" loading="lazy"></div></div>
+          <div class="phone center" style="--pw: 300px"><div class="screen"><img class="shot" src="shots/home.webp" alt="Setlist’s Home screen, with the next workout, this week and the next medal" width="720" height="1565" decoding="async"></div></div>
+          <div class="phone side right" style="--pw: 250px; --d: .25s"><div class="screen"><img class="shot" src="shots/progress.webp" alt="A chart of Back Squat strength rising from 90 to 108 kg" width="720" height="1565" decoding="async" loading="lazy"></div></div>
         </div>
       </div>
     </div>
@@ -129,39 +70,16 @@
       </div>
       <div class="how" data-how>
         <div class="how-phone" aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="status"><span>9:41</span><i></i></div>
-              <div class="app active" data-how-screen="0">
-                <h4>Good evening, Alex.</h4>
-                <div class="app-hero"><div><small>Up next</small><b>Push A</b><small>4 exercises · ~36 min</small></div><span class="play"></span></div>
-                <div class="app-card"><div style="display:flex;justify-content:space-between"><b style="font-family:var(--rounded)">This week</b><span class="label" style="text-transform:none;letter-spacing:0">3 of 4</span></div><div class="week"><span class="on">M</span><span>T</span><span class="on">W</span><span>T</span><span class="on">F</span><span class="today">S</span><span>S</span></div></div>
-                <div class="routines"><span class="label">Routines</span><div class="routine"><div><b>Push A</b><small>4 exercises</small></div><span class="play"></span></div><div class="routine"><div><b>Pull A</b><small>4 exercises</small></div><span class="play"></span></div><div class="routine"><div><b>Legs A</b><small>4 exercises</small></div><span class="play"></span></div></div>
-              </div>
-              <div class="app" data-how-screen="1" data-logger>
-                <div class="logger-top"><span class="pill-btn">⌄</span><div style="text-align:center"><b>Push A</b><br><span class="time" data-clock>12:04</span></div><span class="pill-btn">Finish</span></div>
-                <div class="progress"><i data-progress></i></div>
-                <div class="ex-head"><span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#e094a2" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span><div><b>Bench Press</b><small>Chest · Barbell</small></div></div>
-                <div class="suggest"><span class="dot">↗</span><div><b>Today’s suggestion</b><strong>Try 62.5 kg × 8</strong></div></div>
-                <div class="sets">
-                  <div class="set"><span>1</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
-                  <div class="set"><span>2</span><span class="field">62.5</span><span class="field">8</span><span class="check"></span></div>
-                  <div class="set"><span>3</span><span class="field">62.5</span><span class="field">7</span><span class="check"></span></div>
-                </div>
-                <div class="rest" data-rest><span>Rest</span><b data-rest-time>2:00</b></div>
-              </div>
-              <div class="app" data-how-screen="2">
-                <div class="logger-top"><span class="pill-btn">Done</span><b>Push A</b><span class="pill-btn">Share</span></div>
-                <div class="mini-setlist"><div class="top"><span>Push A</span><span>Fri 21 Nov</span></div><div class="big">4,860 kg</div><div class="vs">+240 kg on last time</div><ol><li><span>Bench Press <span class="pr">★</span></span><span>62.5</span></li><li><span>Overhead Press</span><span>40</span></li><li><span>Incline DB Press</span><span>24</span></li><li><span>Tricep Pushdown</span><span>30</span></li></ol></div>
-                <div class="app-card" style="display:flex;gap:6%;align-items:center"><span class="medal-mini">10</span><div><span class="label">Medal earned</span><b style="display:block;font-family:var(--rounded)">10 Workouts</b></div></div>
-              </div>
-            </div>
-          </div>
+          <div class="phone"><div class="screen">
+            <img class="shot active" data-how-screen="0" src="shots/home.webp" alt="" width="720" height="1565" loading="lazy" decoding="async">
+            <img class="shot" data-how-screen="1" src="shots/logger.webp" alt="" width="720" height="1565" loading="lazy" decoding="async">
+            <img class="shot" data-how-screen="2" src="shots/history.webp" alt="" width="720" height="1565" loading="lazy" decoding="async">
+          </div></div>
         </div>
         <ol class="how-steps">
           <li class="how-step active" data-how-step="0"><span class="num" aria-hidden="true"></span><h3 class="h3">Start today’s routine</h3><p>Your next workout waits at the top of Home. One tap and you’re in, or start an empty workout.</p></li>
           <li class="how-step" data-how-step="1"><span class="num" aria-hidden="true"></span><h3 class="h3">Tap after each set</h3><p>Rows start with last time’s numbers and today’s suggestion. Tap the circle, and the rest timer starts on its own.</p></li>
-          <li class="how-step" data-how-step="2"><span class="num" aria-hidden="true"></span><h3 class="h3">Finish on your setlist</h3><p>Every workout ends on a card with your total, your records and any medal you earned. Share it, or just enjoy it.</p></li>
+          <li class="how-step" data-how-step="2"><span class="num" aria-hidden="true"></span><h3 class="h3">Watch it add up</h3><p>Every workout lands in your history, with your records, your medals and a chart for every lift.</p></li>
         </ol>
       </div>
     </div>
@@ -214,6 +132,30 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress: the line climbs as you scroll -->
+  <section class="climb" id="progress" aria-labelledby="climb-title" data-climb>
+    <div class="climb-pin">
+      <div class="wrap climb-grid">
+        <div>
+          <h2 class="h2" id="climb-title">Stronger <em>every week</em></h2>
+          <p class="lede">Six weeks of Back Squat from the app’s sample training. Keep scrolling and watch the estimated max climb.</p>
+          <div class="climb-chart">
+            <div class="top"><div><small>Back Squat · your max now</small><b><span data-climb-value>90</span> kg</b></div><span class="up" data-climb-up>▲ 0 kg</span></div>
+            <svg viewBox="0 0 400 190" role="img" aria-label="Estimated max for Back Squat: 90 kg on 19 October, rising to 108 kg by 23 November">
+              <defs><linearGradient id="climb-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8425b" stop-opacity=".3"/><stop offset="1" stop-color="#b8425b" stop-opacity="0"/></linearGradient></defs>
+              <g class="grid"><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="170" x2="400" y2="170"/></g>
+              <path class="area" data-climb-area d=""/>
+              <path class="line" data-climb-line d="M10 170 C40 140 60 112 82 110 S150 108 154 107 C190 80 205 52 226 50 S290 50 298 50 C330 46 360 10 390 10"/>
+              <circle class="dot" data-climb-dot cx="10" cy="170" r="6"/>
+            </svg>
+            <div class="axis"><span>Oct 19</span><span>Nov 2</span><span>Nov 16</span><span>Nov 23</span></div>
+          </div>
+        </div>
+        <div class="climb-phone" aria-hidden="true"><div class="phone" style="--pw: 290px"><div class="screen"><img class="shot" src="shots/progress.webp" alt="" width="720" height="1565" loading="lazy" decoding="async"></div></div></div>
       </div>
     </div>
   </section>
@@ -281,18 +223,10 @@
         </article>
 
         <article class="card span-3" data-reveal style="--i:1">
-          <h3 class="h3">Watch your strength grow</h3>
-          <p>Your estimated max and volume for every lift, over 30 days for free or all time with Pro.</p>
+          <h3 class="h3">Know every lift</h3>
+          <p>Hundreds of exercises, each with the muscles it works and how to do it, step by step.</p>
           <div class="visual" aria-hidden="true">
-            <div class="chart">
-              <div class="top"><div><small>Bench Press · your max now</small><br><b>81 kg</b></div><span class="up">▲ 6 kg</span></div>
-              <svg viewBox="0 0 360 120">
-                <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8425b" stop-opacity=".28"/><stop offset="1" stop-color="#b8425b" stop-opacity="0"/></linearGradient></defs>
-                <path class="area" d="M4 100 L52 92 L100 94 L148 78 L196 72 L244 60 L292 48 L340 30 L340 118 L4 118 Z"/>
-                <path class="line" d="M4 100 L52 92 L100 94 L148 78 L196 72 L244 60 L292 48 L340 30"/>
-                <circle class="dot" cx="340" cy="30" r="5"/>
-              </svg>
-            </div>
+            <div class="phone peek" style="--pw: 260px"><div class="screen"><img class="shot" src="shots/exercise.webp" alt="" width="720" height="1565" loading="lazy" decoding="async"></div></div>
           </div>
         </article>
       </div>

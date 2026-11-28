@@ -59,6 +59,76 @@
     void tick;
   }
 
+  // Smooth scrolling: mouse-wheel steps glide instead of jumping. Trackpads, touch, keyboard and
+  // reduced motion keep the system's own scrolling.
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    const root = document.documentElement;
+    let target = scrollY, current = scrollY, raf = 0;
+    const max = () => root.scrollHeight - innerHeight;
+    const step = () => {
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.5) current = target;
+      scrollTo({ top: current, behavior: "instant" });
+      raf = current === target ? 0 : requestAnimationFrame(step);
+    };
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // Trackpads send many small, fractional steps and already glide: leave them alone.
+      if (e.deltaMode === 0 && Math.abs(e.deltaY) < 50 && !Number.isInteger(e.deltaY)) return;
+      if (e.target.closest?.("[data-updates], textarea, select")) return;
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      if (!raf) target = current = scrollY;
+      target = Math.max(0, Math.min(max(), target + dy));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: false });
+    addEventListener("scroll", () => { if (!raf) target = current = scrollY; }, { passive: true });
+  }
+
+  // Stronger every week: as the section scrolls by, the line draws upward, the dot rides its tip and
+  // the number counts from 90 to 108 kg. With reduced motion, the finished chart simply shows.
+  const climb = document.querySelector("[data-climb]");
+  if (climb) {
+    const line = climb.querySelector("[data-climb-line]");
+    const area = climb.querySelector("[data-climb-area]");
+    const dot = climb.querySelector("[data-climb-dot]");
+    const value = climb.querySelector("[data-climb-value]");
+    const up = climb.querySelector("[data-climb-up]");
+    const len = line.getTotalLength();
+    const FROM = 90, TO = 108;
+    line.style.strokeDasharray = `${len}`;
+    let last = -1, ticking = false;
+    const draw = (p) => {
+      if (p === last) return;
+      last = p;
+      const at = line.getPointAtLength(len * p);
+      line.style.strokeDashoffset = String(len * (1 - p));
+      dot.setAttribute("cx", at.x.toFixed(1));
+      dot.setAttribute("cy", at.y.toFixed(1));
+      // The shaded area follows the drawn part of the line.
+      const pts = [];
+      for (let i = 0; i <= 40; i++) { const q = line.getPointAtLength(len * p * (i / 40)); pts.push(`${q.x.toFixed(1)} ${q.y.toFixed(1)}`); }
+      area.setAttribute("d", `M${pts.join(" L")} L${at.x.toFixed(1)} 180 L10 180 Z`);
+      const kg = Math.round(FROM + (TO - FROM) * p);
+      value.textContent = kg;
+      up.textContent = `▲ ${kg - FROM} kg`;
+    };
+    const progress = () => {
+      const r = climb.getBoundingClientRect();
+      const travel = climb.offsetHeight - innerHeight;
+      if (travel <= 0) return 1;
+      // Starts once the pinned chart reaches the top, finishes a little before the pin lets go.
+      return Math.min(1, Math.max(0, -r.top / (travel * 0.85)));
+    };
+    if (reduce) draw(1);
+    else {
+      const update = () => { ticking = false; draw(Math.round(progress() * 1000) / 1000); };
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener("resize", update);
+      update();
+    }
+  }
+
   // How it works: the step in the middle of the screen lights up, and the phone shows its screen.
   const how = document.querySelector("[data-how]");
   if (how) {
