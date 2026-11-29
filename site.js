@@ -2,11 +2,68 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Header gets a hairline once the page has scrolled.
+  // The floating nav: firmer glass once scrolled, tucks away while scrolling down and returns on the way
+  // up, and a hairline along its bottom shows how far down the page you are.
   const head = document.querySelector(".site-head");
-  const onScroll = () => head && head.classList.toggle("scrolled", scrollY > 8);
+  const progress = head && head.querySelector(".nav-progress");
+  let lastY = scrollY;
+  const onScroll = () => {
+    if (!head) return;
+    const y = scrollY;
+    head.classList.toggle("scrolled", y > 8);
+    if (!reduce && Math.abs(y - lastY) > 6) {
+      head.classList.toggle("hide", y > lastY && y > 240 && !head.contains(document.activeElement));
+      lastY = y;
+    }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (progress) progress.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(3) : 0);
+  };
   addEventListener("scroll", onScroll, { passive: true });
+  head && head.addEventListener("focusin", () => head.classList.remove("hide"));
   onScroll();
+
+  // A soft highlight slides to the link under the pointer, and rests on the section you're reading.
+  const links = head && head.querySelector(".nav-links");
+  if (links) {
+    const pill = links.querySelector(".nav-pill");
+    const items = [...links.querySelectorAll("a")];
+    let current = items.find((a) => a.getAttribute("aria-current") === "page") || null;
+    const moveTo = (a) => {
+      if (!a) { pill.style.opacity = 0; return; }
+      pill.style.left = `${a.offsetLeft}px`;
+      pill.style.width = `${a.offsetWidth}px`;
+      pill.style.opacity = 1;
+    };
+    items.forEach((a) => {
+      a.addEventListener("mouseenter", () => moveTo(a));
+      a.addEventListener("focus", () => moveTo(a));
+    });
+    links.addEventListener("mouseleave", () => moveTo(current));
+    links.addEventListener("focusout", () => moveTo(current));
+
+    const targets = items
+      .map((a) => [a, a.hash && a.pathname === location.pathname ? document.querySelector(a.hash) : null])
+      .filter(([, el]) => el);
+    if (targets.length) {
+      let queued = false;
+      const spy = () => {
+        queued = false;
+        const mid = innerHeight * 0.4;
+        let on = null;
+        for (const [a, el] of targets) {
+          const r = el.getBoundingClientRect();
+          if (r.top <= mid && r.bottom > mid) on = a;
+        }
+        if (on === current) return;
+        items.forEach((a) => a.classList.toggle("active", a === on));
+        current = on;
+        if (!links.matches(":hover")) moveTo(current);
+      };
+      addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+      spy();
+    }
+    requestAnimationFrame(() => moveTo(current));
+  }
 
   // Sections rise into view once. Without the observer, everything simply shows.
   const reveal = document.querySelectorAll("[data-reveal]");

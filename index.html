@@ -22,15 +22,17 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Setlist</a>
-    <nav class="nav" aria-label="Main">
+  <nav class="pill-nav" aria-label="Main">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">Setlist</a>
+    <div class="nav-links">
+      <span class="nav-pill" aria-hidden="true"></span>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#questions">Questions</a>
-      <a class="button" href="#notify">Get Notified</a>
-    </nav>
-  </div>
+    </div>
+    <a class="button" href="#notify">Get Notified</a>
+    <span class="nav-progress" aria-hidden="true"></span>
+  </nav>
 </header>
 
 <main id="main">
@@ -81,6 +83,32 @@
           <li class="how-step" data-how-step="1"><span class="num" aria-hidden="true"></span><h3 class="h3">Tap after each set</h3><p>Rows start with last time’s numbers and today’s suggestion. Tap the circle, and the rest timer starts on its own.</p></li>
           <li class="how-step" data-how-step="2"><span class="num" aria-hidden="true"></span><h3 class="h3">Watch it add up</h3><p>Every workout lands in your history, with your records, your medals and a chart for every lift.</p></li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- On the gym floor -->
+  <section class="gym" aria-labelledby="gym-title">
+    <div class="wrap gym-grid">
+      <div class="gym-photo">
+        <div class="phone" style="--pw: 300px"><div class="screen"><img class="shot" src="shots/logger.webp" alt="Logging a workout in Setlist, with the rest timer running under the sets" width="720" height="1565" loading="lazy" decoding="async"></div></div>
+        <div class="float float-live" aria-hidden="true">
+          <span class="float-ring"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="16"/><circle class="f" cx="18" cy="18" r="16" pathLength="100"/></svg></span>
+          <div><small>Rest · Set 2 of 3</small><b>1:30</b></div>
+        </div>
+        <div class="float float-pr" aria-hidden="true">
+          <span class="star">★</span>
+          <div><small>New record</small><b>Overhead Press · 42.5 kg</b></div>
+        </div>
+      </div>
+      <div class="gym-copy">
+        <h2 class="h2" id="gym-title">Made for the <em>gym floor</em></h2>
+        <p class="lede">Chalk on your hands, a bar to share, ninety seconds before the next set. Setlist is built for that minute.</p>
+        <dl class="facts">
+          <div><dt>2</dt><dd>taps to log a set</dd></div>
+          <div><dt>0</dt><dd>bars of signal needed</dd></div>
+          <div><dt>1</dt><dd>glance at the Lock Screen for your rest</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -327,8 +355,9 @@
 </main>
 
 <footer class="site-foot">
+  <div class="wrap foot-mark" aria-hidden="true"><span>Setlist</span></div>
   <div class="wrap">
-    <span>© 2026 Setlist</span>
+    <span class="made">© 2026 Setlist · Made by <a class="maker" href="https://laurynas.work" rel="author">Laurynas Lubauskas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></span>
     <nav aria-label="Footer">
       <a href="support/">Support</a>
       <a href="privacy/">Privacy Policy</a>
